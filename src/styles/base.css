@@ -1,0 +1,172 @@
+/* ArquiStats — design tokens and base styles */
+:root {
+  color-scheme: light;
+  --bg: #f4f1ea;
+  --surface: #fffdf8;
+  --surface-2: #efeae0;
+  --surface-3: #e6dfd1;
+  --ink: #16140f;
+  --ink-2: #55504a;
+  --ink-3: #6f6a62;
+  --line: #e2dccf;
+  --line-strong: #cfc6b4;
+
+  --us: #e0561f;
+  --us-soft: #fbe3d6;
+  --rival: #2a78d6;
+  --rival-soft: #dceafa;
+  --win: #1f7a45;
+  --win-soft: #dcf0e2;
+  --loss: #b8332a;
+  --loss-soft: #f7dedb;
+  --neutral-mark: #b9b1a2;
+
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --gap: 16px;
+  --shadow-pop: 0 8px 24px rgb(22 20 15 / 0.14);
+  --page-max: 1120px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #0f1114;
+    --surface: #171a1f;
+    --surface-2: #1f232a;
+    --surface-3: #282d35;
+    --ink: #f2efe8;
+    --ink-2: #b8b2a7;
+    --ink-3: #9a948a;
+    --line: #2a2f37;
+    --line-strong: #3a404a;
+    --us: #e8621f;
+    --us-soft: #3a2216;
+    --rival: #4a90e8;
+    --rival-soft: #172a42;
+    --win: #45b874;
+    --win-soft: #15301f;
+    --loss: #e5655a;
+    --loss-soft: #3a1b18;
+    --neutral-mark: #555c66;
+    --shadow-pop: 0 8px 24px rgb(0 0 0 / 0.5);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f1114;
+  --surface: #171a1f;
+  --surface-2: #1f232a;
+  --surface-3: #282d35;
+  --ink: #f2efe8;
+  --ink-2: #b8b2a7;
+  --ink-3: #9a948a;
+  --line: #2a2f37;
+  --line-strong: #3a404a;
+  --us: #e8621f;
+  --us-soft: #3a2216;
+  --rival: #4a90e8;
+  --rival-soft: #172a42;
+  --win: #45b874;
+  --win-soft: #15301f;
+  --loss: #e5655a;
+  --loss-soft: #3a1b18;
+  --neutral-mark: #555c66;
+  --shadow-pop: 0 8px 24px rgb(0 0 0 / 0.5);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  font-feature-settings: 'tnum' 1;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+h1 {
+  font-size: 34px;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: 22px;
+  text-transform: uppercase;
+}
+
+h3 {
+  font-size: 17px;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--us);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.subtle {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
