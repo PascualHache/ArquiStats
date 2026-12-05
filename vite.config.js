@@ -1,9 +1,9 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// GitHub Pages serves the app under /ArquiStats/; Vercel (which sets VERCEL=1 at build time)
-// serves it from the domain root.
+// Relative base: the same build works on GitHub Pages (/ArquiStats/) and on Vercel (domain root).
+// Safe because routing lives in the URL hash, so index.html is always served from the app root.
 export default defineConfig({
-  base: process.env.VERCEL ? '/' : '/ArquiStats/',
+  base: './',
   plugins: [react()],
 })
